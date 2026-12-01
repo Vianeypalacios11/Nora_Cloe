@@ -28,7 +28,7 @@ window.DATOS_INVITACION = {
   ceremonia: {
     titulo: 'Misa',
     fecha: '2026-12-20',
-    hora: '13:00',
+    hora: '12:00',
     lugar: 'Parroquia Nuestra Señora y Reina de Loreto',
     direccion: '',
     maps: 'https://maps.google.com/maps/dir//Venustiano+Carranza,+Centro,+98800+Loreto,+Zac./data=!4m6!4m5!1m1!4e2!1m2!1m1!1s0x8681f95377669da5:0x9df4c36f5b3f5026?entry=s&hl=es'

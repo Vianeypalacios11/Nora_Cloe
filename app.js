@@ -268,7 +268,7 @@
         $('tituloPrincipal').focus({preventScroll:true});
               page.classList.remove('page--arriving');
       },animate ? 3350 : 0);
-    },animate ? 6300 : 0);
+    },animate ? 3300 : 0);
   }
   $('abrirSobre').addEventListener('click',()=>enter(false));
   $('saltarIntro').addEventListener('click',()=>enter(true));

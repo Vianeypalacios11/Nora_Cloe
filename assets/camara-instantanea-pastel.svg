@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 270" fill="none">
+ <defs>
+  <linearGradient id="body" x1="50" y1="20" x2="385" y2="230" gradientUnits="userSpaceOnUse"><stop stop-color="#fffdf7"/><stop offset=".55" stop-color="#f5eadc"/><stop offset="1" stop-color="#dec4ce"/></linearGradient>
+  <linearGradient id="gold" x1="150" y1="35" x2="282" y2="174" gradientUnits="userSpaceOnUse"><stop stop-color="#f9e8b7"/><stop offset=".3" stop-color="#b18b4b"/><stop offset=".55" stop-color="#f5dca5"/><stop offset="1" stop-color="#a8803f"/></linearGradient>
+  <linearGradient id="base" x1="50" y1="199" x2="380" y2="260"><stop stop-color="#ad7d91"/><stop offset=".5" stop-color="#c79aaa"/><stop offset="1" stop-color="#95697e"/></linearGradient>
+  <radialGradient id="lens"><stop stop-color="#222a33"/><stop offset=".48" stop-color="#17202a"/><stop offset=".72" stop-color="#35303b"/><stop offset="1" stop-color="#15181e"/></radialGradient>
+ </defs>
+ <rect x="24" y="15" width="392" height="223" rx="24" fill="url(#body)" stroke="#bda47e" stroke-width="2"/>
+ <rect x="31" y="22" width="378" height="208" rx="20" stroke="#fffaf1" stroke-width="2"/>
+ <path d="M25 178H415V225C415 238 405 247 392 247H48C35 247 25 238 25 225Z" fill="#ebcfd9"/>
+ <path d="M25 178H415" stroke="#c4a577" stroke-width="2"/>
+ <rect x="18" y="207" width="404" height="52" rx="13" fill="url(#base)" stroke="#9f7b86"/>
+ <rect x="48" y="223" width="344" height="18" rx="7" fill="#4d3942" stroke="#e0c296" stroke-width="2"/>
+ <path d="M57 227H383" stroke="#251d27" stroke-width="3"/>
+ <rect x="50" y="40" width="75" height="49" rx="7" fill="#dac5aa" stroke="url(#gold)" stroke-width="2"/>
+ <rect x="56" y="46" width="63" height="36" rx="4" fill="#fffdf0"/>
+ <path d="M62 52H113M62 58H113M62 64H113M62 70H113M62 76H113" stroke="#e8ddc5" stroke-width="2"/>
+ <rect x="323" y="40" width="55" height="46" rx="9" fill="url(#gold)"/>
+ <rect x="329" y="46" width="43" height="34" rx="5" fill="#423c45"/>
+ <rect x="334" y="50" width="32" height="23" rx="3" fill="#1f2b35"/>
+ <path d="M337 53H351" stroke="#8c9b9c" stroke-width="3" stroke-linecap="round"/>
+ <circle cx="220" cy="105" r="71" fill="url(#gold)"/>
+ <circle cx="220" cy="105" r="64" fill="#e6d4c5" stroke="#fff7df"/>
+ <circle cx="220" cy="105" r="57" fill="#594853"/>
+ <circle cx="220" cy="105" r="51" fill="url(#lens)" stroke="#9d7c58" stroke-width="2"/>
+ <circle cx="220" cy="105" r="34" stroke="#5c5965" stroke-opacity=".6"/>
+ <circle cx="220" cy="105" r="20" fill="#131b26"/>
+ <ellipse cx="203" cy="86" rx="15" ry="8" transform="rotate(-35 203 86)" fill="#fff" fill-opacity=".25"/>
+ <circle cx="234" cy="122" r="5" fill="#d6a6c2" fill-opacity=".35"/>
+ <circle cx="81" cy="130" r="22" fill="url(#gold)"/>
+ <circle cx="81" cy="130" r="16" fill="#d39db3" stroke="#fff0ec"/>
+ <circle cx="346" cy="122" r="11" fill="#9d7d8d" stroke="#fff4ef" stroke-width="2"/>
+ <path d="M169 191H271" stroke="#c89e68"/>
+ <text x="220" y="202" text-anchor="middle" fill="#926e7c" font-family="Georgia,serif" font-size="12" font-style="italic">Nora &amp; Chloe</text>
+ <circle cx="371" cy="194" r="3" fill="#f8e9bb"/>
+</svg>

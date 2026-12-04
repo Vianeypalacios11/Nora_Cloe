@@ -1,0 +1,126 @@
+/* Cámara instantánea de papelería: tira continua que sale de la ranura. */
+.memories.photobooth-section { padding: 40px 14px 30px; overflow: hidden; }
+.photobooth-section .section-heading { font: 700 clamp(40px, 9vw, 58px)/1.2 var(--script); color: #994b6c; margin: 0 0 20px; }
+.photobooth { position: relative; container-type: inline-size; width: min(100%, 480px); height: auto; aspect-ratio: .58; margin: auto; isolation: isolate; }
+.photobooth__camera { position: absolute; top: 8px; left: 8%; width: 84%; height: auto; z-index: 5; filter: drop-shadow(0 9px 9px #80627229); pointer-events: none; }
+.photobooth__tray { position: absolute; top: calc(44.5cqw + 8px); left: 28%; width: 44%; height: calc(100% - 44.5cqw - 8px); overflow: hidden; outline-offset: -3px; }
+.photostrip { position: relative; box-sizing: border-box; width: 100%; padding: 5px 0 3px; margin: 0; background: #fffefb; box-shadow: 2px 6px 10px #735e4e24; transform-origin: 50% 0; }
+.polaroid { position: relative; width: 100%; box-sizing: border-box; padding: 7px 8px 35px; margin: 0; background: #fffefb; }
+.polaroid__window { aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid #e7d9d2; background: #f4eae6; }
+.polaroid__window img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 73%; user-select: none; -webkit-touch-callout: none; }
+.polaroid__horse { position: absolute; bottom: 4px; left: calc(50% - 15px); width: 30px; height: 26px; background: url('assets/caballo-sin-base.png') center / contain no-repeat; }
+.photobooth__tray--printing .photostrip { animation: instant-photo-print 16s linear both; }
+@keyframes instant-photo-print {
+  0%, 4% { transform: translateY(-100%); }
+  30% { transform: translateY(-68%); }
+  36% { transform: translateY(-66%); }
+  61% { transform: translateY(-35%); }
+  68% { transform: translateY(-33%); }
+  100% { transform: translateY(0); }
+}
+.photobooth__tray--printing .polaroid__window img { animation: instant-photo-develop 15.8s ease-out both; }
+@keyframes instant-photo-develop { from { filter: brightness(1.35) saturate(.4); } to { filter: brightness(1) saturate(1); } }
+.photobooth__tray--leaving .photostrip { animation: instant-photo-collect .6s ease both; }
+@keyframes instant-photo-collect { to { opacity: 0; transform: translateY(25px); } }
+.photobooth-section .memories__controls { display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 12px; }
+.photobooth-section .memories__controls button { width: 44px; height: 44px; border: 1px solid #d1afbf; color: #994b6c; background: #fff9f4; border-radius: 50%; font: 500 26px/1 var(--serif); }
+.photobooth-section .memories__controls p { font: 600 12px/1.5 var(--sans); color: #886773; }
+@media (max-width:360px) { .photobooth { aspect-ratio: .54; } }
+@media (prefers-reduced-motion:reduce) { .photobooth__tray .photostrip, .photobooth__tray .polaroid__window img { animation: none; } }
+
+/* Salida del papel por delante de la base de la cámara. */
+.photobooth { aspect-ratio: .56; }
+.photobooth__tray { z-index: 6; }
+@media (max-width:360px) { .photobooth { aspect-ratio: .54; } }
+
+/* Cámara más discreta y caballitos a la izquierda de la tira. */
+.photobooth__camera { left: 15%; width: 70%; }
+.photobooth__tray { top: calc(37.1cqw + 8px); left: 31.5%; width: 37%; height: calc(100% - 37.1cqw - 8px); }
+.polaroid__horse { left: 9px; width: 25px; height: 23px; bottom: 5px; }
+
+/* Ranura y tira más anchas, alineadas con la cámara. */
+.photobooth__tray { left: 28%; width: 44%; }
+
+/* Cámara en la esquina izquierda e impresión diagonal hacia la derecha. */
+.photobooth { aspect-ratio: .8; }
+.photobooth__mechanism { position: absolute; width: 85%; aspect-ratio: .56; left: -5%; top: 4%; container-type: inline-size; transform: rotate(-17.5deg); transform-origin: 50% 12%; }
+.photobooth__camera { left: 15%; width: 70%; }
+.photobooth__tray { top: calc(37.1cqw + 8px); left: 28%; width: 44%; height: calc(100% - 37.1cqw - 8px); }
+@media (max-width:360px) { .photobooth { aspect-ratio: .76; } .photobooth__mechanism { aspect-ratio: .54; } }
+
+/* Inclinación a la mitad y salida de impresión más ancha. */
+.photobooth__tray { left: 25%; width: 50%; }
+
+/* Cámara y fotografía derechas, con mayor ancho. */
+.photobooth { aspect-ratio: .57; }
+.photobooth__mechanism { width: 100%; left: 0; top: 0; transform: none; aspect-ratio: .56; }
+.photobooth__camera { left: 7%; width: 86%; }
+.photobooth__tray { top: calc(45.6cqw + 8px); left: 19%; width: 62%; height: calc(100% - 45.6cqw - 8px); }
+@media (max-width:360px) { .photobooth { aspect-ratio: .54; } .photobooth__mechanism { aspect-ratio: .53; } }
+
+/* Altura suficiente para mostrar completas las tres fotos más anchas. */
+.photobooth, .photobooth__mechanism { aspect-ratio: .44; }
+@media (max-width:360px) { .photobooth, .photobooth__mechanism { aspect-ratio: .43; } }
+
+/* Cámara y tres fotos completas dentro de una sola vista. */
+.memories.photobooth-section {
+  min-height: 100svh;
+  box-sizing: border-box;
+  padding: 18px 12px 16px;
+}
+.photobooth-section .section-heading {
+  font-size: clamp(34px, 7vw, 46px);
+  margin-bottom: 12px;
+}
+.photobooth {
+  width: min(100%, 420px, 36svh);
+  aspect-ratio: .48;
+}
+.photobooth__mechanism {
+  width: 100%;
+  aspect-ratio: .48;
+}
+.photobooth__tray {
+  top: calc(45.6cqw + 8px);
+  height: calc(100% - 45.6cqw - 8px);
+}
+.polaroid { padding: 5px 6px 24px; }
+.polaroid__horse { left: 7px; bottom: 3px; width: 21px; height: 18px; }
+.photobooth-section .memories__controls { margin-top: 8px; }
+@media (max-height:650px) {
+  .photobooth { width: min(100%, 32svh); }
+  .photobooth-section .section-heading { font-size: 31px; margin-bottom: 9px; }
+  .photobooth-section .memories__controls button { width: 36px; height: 36px; }
+}
+
+/* Sin título ni controles: mayor ancho para cámara y papel. */
+.memories.photobooth-section { padding: 14px 10px; min-height: 100svh; }
+.photobooth { width: min(100%, 460px, 49svh); aspect-ratio: .54; }
+.photobooth__mechanism { width: 100%; aspect-ratio: .54; }
+.photobooth__camera { left: 3%; width: 94%; }
+.photobooth__tray { top: calc(49.8cqw + 8px); left: 16%; width: 68%; height: calc(100% - 49.8cqw - 8px); }
+.polaroid { padding: 5px 6px 23px; }
+.polaroid__horse { width: 21px; height: 18px; left: 7px; bottom: 3px; }
+@media (max-height:650px) { .photobooth { width: min(100%, 47svh); } }
+
+/* Ventanas horizontales para conservar las tres fotos completas en la vista. */
+.polaroid__window { aspect-ratio: 2 / 1; }
+
+/* Las tres fotografías aprovechan juntas la altura de la pantalla. */
+.photobooth { height: calc(100svh - 28px); aspect-ratio: auto; }
+.photobooth__mechanism { height: 100%; aspect-ratio: auto; }
+.polaroid__window { aspect-ratio: auto; height: calc((100svh - 49.8cqw - 145px) / 3); }
+@media (max-width:360px) { .photobooth, .photobooth__mechanism { aspect-ratio: auto; } }
+
+/* Un poco más de altura para cada fotografía, conservando la tira completa. */
+.polaroid__window { height: calc((100svh - 49.8cqw - 118px) / 3); }
+.polaroid { padding-bottom: 19px; }
+.polaroid__horse { bottom: 2px; height: 16px; }
+
+/* Fotografías ligeramente más altas y mejor aprovechamiento de la vista. */
+.photobooth { height: calc(100svh - 12px); }
+.polaroid__window { height: calc((100svh - 49.8cqw - 103px) / 3); }
+
+/* Ajuste adicional de altura sin recortar la última fotografía. */
+.photobooth { height: calc(100svh + 8px); }
+.polaroid__window { height: calc((100svh - 49.8cqw - 85px) / 3); }

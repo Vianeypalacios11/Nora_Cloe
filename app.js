@@ -13,7 +13,7 @@
   };
 
   const { bautizo, cumpleanos } = d;
-  const nombres = `${cumpleanos.nombreCorto} y ${bautizo.nombreCorto}`;
+  const nombres = `${cumpleanos.nombreCorto} & ${bautizo.nombreCorto}`;
   write('nombreSobre', nombres);
   write('nombreCumpleanos', cumpleanos.nombrePortada);
   write('nombreBautizo', bautizo.nombrePortada);

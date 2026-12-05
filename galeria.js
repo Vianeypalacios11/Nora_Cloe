@@ -48,6 +48,7 @@
       figure.className = 'polaroid polaroid--' + slot;
       const image = document.createElement('img');
       image.src = photo.src;
+      if (photo.encuadre) image.style.objectPosition = photo.encuadre;
       image.alt = photo.texto || 'Nora y Chloe';
       image.decoding = 'async';
       image.draggable = false;

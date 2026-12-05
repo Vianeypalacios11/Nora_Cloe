@@ -124,3 +124,8 @@
 /* Ajuste adicional de altura sin recortar la última fotografía. */
 .photobooth { height: calc(100svh + 8px); }
 .polaroid__window { height: calc((100svh - 49.8cqw - 85px) / 3); }
+
+
+/* Solo la cámara es un 20% menos alta; las fotografías conservan sus proporciones. */
+.photobooth__camera { transform: scaleY(.8); transform-origin: top center; }
+.photobooth__tray { top: calc(39.84cqw + 8px); height: calc(100% - 39.84cqw - 8px); }

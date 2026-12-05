@@ -1,100 +1,126 @@
-'use strict';
-(() => {
-  const data = window.DATOS_INVITACION || {};
-  const photos = [...(data.fotos || [])];
-  [data.cumpleanos, data.bautizo].forEach(girl => {
-    if (girl?.foto) photos.push({ src: girl.foto, texto: girl.nombrePortada });
-  });
-  const section = document.getElementById('retratos');
-  const tray = document.getElementById('fotosCarrusel');
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  if (!section || !tray) return;
-  section.hidden = photos.length === 0;
-  let first = 0;
-  let timer = 0;
-  let finishing = 0;
-  let version = 0;
-  let busy = false;
-  let started = false;
-  const batchSize = Math.min(3, photos.length);
-  const pauseMs = 6500;
-  function visible() {
-    const rect = section.getBoundingClientRect();
-    return !document.hidden && document.body.classList.contains('opened') && rect.top < innerHeight * .8 && rect.bottom > innerHeight * .15;
-  }
-
-  function schedule() {
-    clearTimeout(timer);
-    if (visible() && !reduced.matches && photos.length > batchSize && !busy) {
-      timer = setTimeout(() => printBatch(batchSize), pauseMs);
-    }
-  }
-  async function printBatch(step = 0) {
-    if (busy || !photos.length) return;
-    clearTimeout(timer);
-    busy = true;
-
-    const token = ++version;
-    first = (first + step + photos.length) % photos.length;
-    if (tray.children.length && !reduced.matches) {
-      tray.classList.add('photobooth__tray--leaving');
-      await new Promise(resolve => setTimeout(resolve, 600));
-    }
-    if (token !== version) return;
-    const figures = [];
-    for (let slot = 0; slot < batchSize; slot++) {
-      const photo = photos[(first + slot) % photos.length];
-      const figure = document.createElement('figure');
-      figure.className = 'polaroid polaroid--' + slot;
-      const image = document.createElement('img');
-      image.src = photo.src;
-      if (photo.encuadre) image.style.objectPosition = photo.encuadre;
-      image.alt = photo.texto || 'Nora y Chloe';
-      image.decoding = 'async';
-      image.draggable = false;
-      image.addEventListener('contextmenu', event => event.preventDefault());
-      image.addEventListener('dragstart', event => event.preventDefault());
-      const window = document.createElement('div');
-      window.className = 'polaroid__window';
-      window.append(image);
-      const ornament = document.createElement('span');
-      ornament.className = 'polaroid__horse';
-      ornament.setAttribute('aria-hidden', 'true');
-      figure.append(window, ornament);
-      figures.push(figure);
-    }
-    await Promise.allSettled(figures.map(figure => figure.querySelector('img').decode()));
-    if (token !== version) return;
-    const strip = document.createElement('div');
-    strip.className = 'photostrip';
-    strip.append(...figures);
-    tray.replaceChildren(strip);
-    tray.classList.remove('photobooth__tray--leaving');
-    tray.classList.toggle('photobooth__tray--printing', !reduced.matches);
-    tray.parentElement.classList.toggle('photobooth--printing', !reduced.matches);
-    finishing = setTimeout(() => {
-      busy = false;
-      tray.parentElement.classList.remove('photobooth--printing');
-
-      schedule();
-    }, reduced.matches ? 0 : 16000);
-  }
-  function startCarousel() {
-    clearTimeout(timer);
-    if (!visible()) return;
-    if (!started) {
-      started = true;
-      printBatch();
-    } else schedule();
-  }
-  window.iniciarRecuerdos = startCarousel;
-  document.addEventListener('visibilitychange', startCarousel);
-  reduced.addEventListener('change', () => {
-    tray.classList.remove('photobooth__tray--printing');
-    tray.parentElement.classList.remove('photobooth--printing');
-    schedule();
-  });
-  if ('IntersectionObserver' in window) new IntersectionObserver(startCarousel, { threshold: [0, .15, .5] }).observe(section);
-  else window.addEventListener('scroll', startCarousel, { passive: true });
-
-})();
+/* Galería Polaroid: cámara recta, 20% menos alta y tira continua de tres fotos. */
+.memories.photobooth-section {
+  box-sizing: border-box;
+  min-height: 100svh;
+  padding: 14px 10px;
+  overflow: hidden;
+}
+.photobooth {
+  position: relative;
+  container-type: inline-size;
+  width: min(100%, 460px, 49svh);
+  height: calc(100svh + 8px);
+  margin: 0 auto;
+  isolation: isolate;
+}
+.photobooth__mechanism {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  container-type: inline-size;
+}
+.photobooth__camera {
+  position: absolute;
+  top: 8px;
+  left: 3%;
+  width: 94%;
+  max-width: 94%;
+  height: auto;
+  transform: scaleY(.8);
+  transform-origin: top center;
+  z-index: 5;
+  filter: drop-shadow(0 9px 9px #80627229);
+  pointer-events: none;
+}
+.photobooth__tray {
+  position: absolute;
+  top: calc(39.84cqw + 8px);
+  left: 16%;
+  width: 68%;
+  height: calc(100% - 39.84cqw - 8px);
+  box-sizing: border-box;
+  overflow: hidden;
+  z-index: 6;
+}
+.photostrip {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 5px 0 3px;
+  background: #fffefb;
+  box-shadow: 2px 6px 10px #735e4e24;
+  transform-origin: top center;
+}
+.photostrip .polaroid {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 5px 6px 19px;
+  background: #fffefb;
+}
+.polaroid__window {
+  box-sizing: border-box;
+  width: 100%;
+  height: calc((100svh - 49.8cqw - 85px) / 3);
+  overflow: hidden;
+  border: 1px solid #e7d9d2;
+  background: #f4eae6;
+}
+.polaroid__window img {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 73%;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.polaroid__horse {
+  position: absolute;
+  bottom: 2px;
+  left: 7px;
+  width: 21px;
+  height: 16px;
+  background: url('assets/caballo-sin-base.png') center / contain no-repeat;
+}
+.photobooth__tray--printing .photostrip {
+  animation: instant-photo-print 16s linear both;
+}
+@keyframes instant-photo-print {
+  0%, 4% { transform: translateY(-100%); }
+  30% { transform: translateY(-68%); }
+  36% { transform: translateY(-66%); }
+  61% { transform: translateY(-35%); }
+  68% { transform: translateY(-33%); }
+  100% { transform: translateY(0); }
+}
+.photobooth__tray--printing .polaroid__window img {
+  animation: instant-photo-develop 15.8s ease-out both;
+}
+@keyframes instant-photo-develop {
+  from { filter: brightness(1.35) saturate(.4); }
+  to { filter: brightness(1) saturate(1); }
+}
+.photobooth__tray--leaving .photostrip {
+  animation: instant-photo-collect .6s ease both;
+}
+@keyframes instant-photo-collect {
+  to { opacity: 0; transform: translateY(25px); }
+}
+@media (max-height:650px) {
+  .photobooth { width: min(100%, 47svh); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .photobooth__tray .photostrip,
+  .photobooth__tray .polaroid__window img { animation: none; }
+}

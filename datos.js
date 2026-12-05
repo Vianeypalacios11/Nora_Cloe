@@ -46,10 +46,10 @@ window.DATOS_INVITACION = {
     {"src":"assets/foto-familia-1.jpeg","texto":"Retrato de Nora","ajuste":"cover","posicion":"50% 85%"},
     {"src":"assets/foto-familia-2.jpeg","texto":"Retrato de Chloe","ajuste":"cover","posicion":"50% 85%"},
     {"src":"assets/foto-familia-4.jpeg","texto":"Un recuerdo de Nora y Chloe","ajuste":"cover","posicion":"50% 85%"},
-    {"src":"assets/foto-hermanas-globos.jpeg","texto":"Nora y Chloe entre globos pastel","ajuste":"contain","posicion":"center"},
+    {"src":"assets/foto-hermanas-globos.jpeg","texto":"Nora y Chloe entre globos pastel","ajuste":"contain","posicion":"center","encuadre":"50% 50%"},
     {"src":"assets/foto-chloe-sillita.jpeg","texto":"Chloe en su sillita","ajuste":"contain","posicion":"center"},
     {"src":"assets/foto-nora-flores-azules.jpeg","texto":"Nora entre flores azules","ajuste":"contain","posicion":"center"},
-    {"src":"assets/foto-abrazo-hermanas.jpeg","texto":"Un abrazo entre hermanas","ajuste":"contain","posicion":"center"}
+    {"src":"assets/foto-abrazo-hermanas.jpeg","texto":"Un abrazo entre hermanas","ajuste":"contain","posicion":"center","encuadre":"50% calc(0% - 2cm)"}
   ],
   musica: 'assets/strings-from-paris.mp3',                      // Coloca aquí la ruta, por ejemplo 'assets/musica.mp3'
 };

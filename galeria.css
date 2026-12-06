@@ -3,18 +3,18 @@
 .photobooth{position:relative;container-type:inline-size;width:min(100%,560px);margin:0 auto;padding:0;box-sizing:border-box;isolation:isolate}
 .photobooth__mechanism{position:relative;width:100%;height:calc(68cqw + min(calc(40cqw + 4cm),86cqw) * 3);container-type:inline-size}
 .album__paper{position:absolute;box-sizing:border-box;left:50%;top:34cqw;width:min(calc(48% + 4cm),94%);height:calc(100% - 36cqw);transform:translateX(-50%);z-index:0;background:url('assets/papel-liso-ondulado.svg?v=20261206-5') center/100% 100% no-repeat;border:0;border-radius:0;box-shadow:none;filter:drop-shadow(0 8px 10px #77563c24);pointer-events:none}
-.album__bow{position:absolute;left:-17%;top:0;width:134cqw;max-width:none;height:auto;scale:1 .76;filter:drop-shadow(0 3px 2px #82604426);z-index:4;pointer-events:none;transform-origin:50% 0;opacity:0;transform:translateY(-28px) rotate(-3deg);transition:opacity 1.4s ease,transform 1.8s cubic-bezier(.22,.61,.36,1)}
+.album__bow{position:absolute;left:-17%;top:0;width:134cqw;max-width:none;height:auto;scale:1 .76;filter:none;z-index:4;pointer-events:none;transform-origin:50% 0;opacity:0;transform:translateY(-28px) rotate(-3deg);transition:opacity 1.4s ease,transform 1.8s cubic-bezier(.22,.61,.36,1)}
 .album__flourish{position:absolute;left:24%;bottom:3cqw;width:52%;z-index:3;pointer-events:none;opacity:0;transform:translateY(24px) scale(.94);transition:opacity 1.4s ease .25s,transform 1.8s cubic-bezier(.22,.61,.36,1) .25s}
 .photobooth__tray{position:absolute;left:50%;top:65cqw;width:min(calc(40% + 4cm),86%);height:auto;transform:translateX(-50%);z-index:2;box-sizing:border-box}
-.photostrip{position:relative;display:grid;grid-template-rows:repeat(3,auto);gap:4cqw;width:100%;height:auto;margin:0;padding:0;box-sizing:border-box;background:transparent;box-shadow:none;transform:none}
+.photostrip{position:relative;display:grid;grid-template-rows:repeat(3,auto);gap:6cqw;width:100%;height:auto;margin:0;padding:0;box-sizing:border-box;background:transparent;box-shadow:none;transform:none}
 .photostrip .polaroid{position:relative;display:block;box-sizing:border-box;width:100%;height:auto;aspect-ratio:1;min-width:0;margin:0;padding:0;background:#fffaf4;box-shadow:0 0 0 1px #d8c4a447,0 3px 7px #79553821}
-.polaroid__window{position:absolute;inset:2px;box-sizing:border-box;overflow:hidden;border:3px solid #fffaf2;background:#f4eae6;border-radius:1px}
+.polaroid__window{position:absolute;inset:2px;box-sizing:border-box;overflow:hidden;border:3px solid #fffaf2;outline:1px solid #c6a36c;outline-offset:-1px;background:#f4eae6;border-radius:1px}
 .polaroid__window img{display:block;width:100%;max-width:100%;height:100%;object-fit:cover;object-position:center 73%;user-select:none;-webkit-touch-callout:none}
-.album__corner{position:absolute;width:15%;filter:drop-shadow(0 1px 1px #76553628);height:auto;z-index:3;pointer-events:none}
-.album__corner--tl{top:-6%;left:-4%}
-.album__corner--tr{top:-6%;right:-4%;transform:rotate(90deg)}
-.album__corner--bl{bottom:-6%;left:-4%;transform:rotate(-90deg)}
-.album__corner--br{bottom:-6%;right:-4%;transform:rotate(180deg)}
+.album__corner{position:absolute;width:16%;filter:none;height:auto;z-index:3;pointer-events:none}
+.album__corner--tl{top:-2%;left:-2%}
+.album__corner--tr{top:-2%;right:-2%;transform:rotate(90deg)}
+.album__corner--bl{bottom:-2%;left:-2%;transform:rotate(-90deg)}
+.album__corner--br{bottom:-2%;right:-2%;transform:rotate(180deg)}
 
 .album--arrived .album__bow,.album--arrived .album__flourish{opacity:1;transform:translateY(0) rotate(0) scale(1)}
 .polaroid__window img{opacity:0;transition:opacity 1.8s ease}
@@ -29,16 +29,20 @@
 
 /* Ajuste por altura para computadora y vistas previas estrechas. */
 .memories.photobooth-section{min-height:100svh;padding:12px 0}
-.photobooth{width:min(74%,560px,calc((100svh - 40px) / 2.71));max-width:100%;padding:0;aspect-ratio:auto}
-.photobooth__mechanism{height:auto;aspect-ratio:100 / 271}
+.photobooth{width:min(74%,560px,calc((100svh - 40px) / 2.75));max-width:100%;padding:0;aspect-ratio:auto}
+.photobooth__mechanism{height:auto;aspect-ratio:100 / 275}
 .album__paper{left:3%;width:94%;height:calc(100% - 36cqw);transform:none}
 .photobooth__tray{width:80%}
 .photostrip .polaroid{aspect-ratio:4/3}
 /* Solo en teléfonos táctiles, las fotos conservan su presentación grande. */
 @media(max-width:600px) and (pointer:coarse){
   .photostrip .polaroid{aspect-ratio:1}
-  .photobooth{width:min(74%,560px,calc((100svh - 40px) / 3.31))}
-  .photobooth__mechanism{height:auto;aspect-ratio:100 / 331}
+  .photobooth{width:min(74%,560px,calc((100svh - 40px) / 3.35))}
+  .photobooth__mechanism{height:auto;aspect-ratio:100 / 335}
   .album__paper{left:3%;width:94%;transform:none}
   .photobooth__tray{width:80%}
 }
+
+/* Mostrar el detalle de las ilustraciones sin sombras que suavicen los bordes. */
+.album__bow,.album__corner,.album__flourish{image-rendering:auto}
+.album--arrived .album__bow,.album--arrived .album__flourish{transform:none}

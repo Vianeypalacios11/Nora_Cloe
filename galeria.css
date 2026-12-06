@@ -37,7 +37,7 @@
 /* Solo en teléfonos táctiles, las fotos conservan su presentación grande. */
 @media(max-width:600px) and (pointer:coarse){
   .photostrip .polaroid{aspect-ratio:1}
-  .photobooth{width:min(74%,560px)}
+  .photobooth{width:min(74%,560px,calc((100svh - 40px) / 3.31))}
   .photobooth__mechanism{height:auto;aspect-ratio:100 / 331}
   .album__paper{left:3%;width:94%;transform:none}
   .photobooth__tray{width:80%}

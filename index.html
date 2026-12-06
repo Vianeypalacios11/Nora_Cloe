@@ -24,10 +24,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,700&family=Great+Vibes&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
 <link rel="stylesheet" href="site.css" media="print" onload="this.media='all'" />
 
-  <link rel="stylesheet" href="galeria.css" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="galeria.css?v=20261206-13" media="print" onload="this.media='all'" />
   <script src="datos.js" defer></script>
   <script src="app.js" defer></script>
-  <script src="galeria.js" defer></script>
+  <script src="galeria.js?v=20261206-13" defer></script>
   <script src="confirmacion.js" defer></script>
   <script src="carga.js" defer></script>
 </head>
@@ -97,7 +97,9 @@
     <section class="memories section photobooth-section" id="retratos" aria-label="Recuerdos de Nora y Chloe" hidden>
       <div class="photobooth">
         <div class="photobooth__mechanism">
-        <img class="photobooth__camera" src="assets/camara-instantanea-pastel.svg" width="440" height="270" alt="Cámara instantánea de recuerdos" />
+        <div class="album__paper" aria-hidden="true"></div>
+        <img class="album__bow" src="assets/mono-recuerdos.svg" alt="" aria-hidden="true" />
+        <img class="album__flourish" src="assets/adorno-recuerdos.svg" alt="" aria-hidden="true" />
         <div class="photobooth__tray" id="fotosCarrusel" aria-label="Fotos de Nora y Chloe en grupos de tres"></div>
         </div>
       </div>

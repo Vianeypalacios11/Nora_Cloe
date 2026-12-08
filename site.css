@@ -730,3 +730,8 @@ body { overflow-x:clip }
 .event-calendar .event-calendar__selected::before { inset: -4px; border-color: #c29b61; }
 .event-calendar .event-calendar__selected::after { inset: -8px; border-color: #c98da7; }
 
+.rsvp .rsvp__guest {
+  font-family: var(--script);
+  font-weight: 700;
+  font-style: normal;
+}

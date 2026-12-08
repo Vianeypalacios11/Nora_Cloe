@@ -736,3 +736,7 @@ body { overflow-x:clip }
   font-weight: 700 !important;
   font-style: normal !important;
 }
+#confirmacionNombre {
+  font-size: clamp(36px, 9vw, 48px) !important;
+  line-height: 1.25;
+}

@@ -221,7 +221,7 @@ body { background:#f8eef1 }
 .blessing__message .blessing__text p + p { margin-top:18px }
 .blessing .tiny-cross { display:none }
 .family__card { margin-top:0 }
-.family__names span + span::before { content:'&';font:400 28px/1 var(--script) }
+.family__names span + span::before { content:none;font:400 28px/1 var(--script) }
 .family__inner > .family__group:nth-child(2) { border-bottom:0 }
 @media (max-width:360px) {
   .family__card { padding-inline:14px }
@@ -445,7 +445,7 @@ body { background:#f8eef1 }
 .family .family__group .eyebrow, .hero h1 .hero__name, .paired-date-schedule .reference-event h2, .reference-countdown > p { font-family:var(--script);font-weight:400;font-style:normal }
 .family .family__names { font:600 clamp(15px, 3.5vw, 20px)/1.5 var(--sans);text-transform:none }
 .family .family__names span + span { margin-top:10px }
-.family .family__names span + span::before { content:'&';display:block;margin:5px 0 9px;font:500 18px/1.2 var(--sans) }
+.family .family__names span + span::before { content:none;display:block;margin:5px 0 9px;font:500 18px/1.2 var(--sans) }
 .blessing .blessing__message .blessing__text p { text-transform:none }
 @media(max-height:650px) {
   .family .family__names { font-size:15px;line-height:1.35 }

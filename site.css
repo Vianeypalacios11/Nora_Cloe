@@ -737,3 +737,8 @@ body { overflow-x:clip }
   font-weight: 700 !important;
   line-height: 1.2 !important;
 }
+@media (min-width: 768px) {
+  #confirmacionNombre {
+    font-size: 32px !important;
+  }
+}

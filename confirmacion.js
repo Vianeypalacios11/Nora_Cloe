@@ -37,8 +37,8 @@
         return;
       }
       row = Number(data.fila);
-      byId('confirmacionNombre').textContent = data.nombre;
-      byId('confirmacionInvitado').hidden = false;
+      byId('confirmacionInbyId('confirmacionNombre').textContent =
+      data.nombre.replace(/\s+y\s+Familia\s*$/i, ' & Familia');vitado').hidden = false;
       message('Nos encantará compartir estos momentos contigo.');
     } catch {
       message('No pudimos cargar tu invitación. Revisa tu conexión e intenta nuevamente.');
@@ -83,6 +83,3 @@
   });
   loadGuest();
 })();
-byId('confirmacionNombre').textContent = data.nombre;
-byId('confirmacionNombre').textContent =
-  data.nombre.replace(/\s+y\s+Familia\s*$/i, ' & Familia');

@@ -730,11 +730,3 @@ body { overflow-x:clip }
 .event-calendar .event-calendar__selected::before { inset: -4px; border-color: #c29b61; }
 .event-calendar .event-calendar__selected::after { inset: -8px; border-color: #c98da7; }
 
-/* Mis 3 años y Mi bautizo, igual que Con el corazón */
-.hero .hero__intro,
-.hero h1 .hero__script {
-  font: 700 clamp(11px, 3.1cqw, 16px)/1.45 var(--serif);
-  letter-spacing: .025em;
-  text-transform: uppercase;
-  font-variant-numeric: lining-nums;
-}

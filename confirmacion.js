@@ -83,3 +83,6 @@
   });
   loadGuest();
 })();
+byId('confirmacionNombre').textContent = data.nombre;
+byId('confirmacionNombre').textContent =
+  data.nombre.replace(/\s+y\s+Familia\s*$/i, ' & Familia');
